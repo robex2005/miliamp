@@ -32,6 +32,11 @@
 MiliAmp arată cât curent intră în baterie sau iese din ea, ține minte fiecare încărcare și afișează datele pe un ecran mereu aprins. APK-ul are puțin peste 100 KB și nu folosește biblioteci externe.
 
 <p align="center">
+  <img src="docs/images/app.png" width="820" alt="Ecranele aplicației: Acum, Istoric, graficul curentului, Sănătate și AOD">
+</p>
+<p align="center"><sub>Acum, Istoric, graficul curentului, Sănătate și AOD. Capturi din emulator, cu date de exemplu.</sub></p>
+
+<p align="center">
   <img src="docs/images/aod.png" width="820" alt="Stilurile Always On Display: Inel, Coloană, Undă, Segmente și Puncte">
 </p>
 <p align="center"><sub>Cele cinci stiluri AOD, desenate de codul aplicației cu valori de exemplu.</sub></p>
@@ -141,6 +146,11 @@ Versiuni în [CHANGELOG.md](CHANGELOG.md). Licență **GPL-3.0**.
 **Battery current, power and health on Android. No ads, no account, no internet.**
 
 MiliAmp shows how much current flows into or out of the battery, remembers every charge and puts the numbers on an always-on screen. The APK is just over 100 KB and uses no external libraries.
+
+<p align="center">
+  <img src="docs/images/app-en.png" width="820" alt="App screens: Now, History, current chart, Health and AOD">
+</p>
+<p align="center"><sub>Now, History, the current chart, Health and AOD. Emulator screenshots with sample data.</sub></p>
 
 ### What it does
 
