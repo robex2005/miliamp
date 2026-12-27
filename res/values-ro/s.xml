@@ -1,0 +1,6 @@
+<resources>
+    <string name="w_values">MiliAmp: valori</string>
+    <string name="w_graph">MiliAmp: grafic 3 ore</string>
+    <string name="chart">Grafic putere</string>
+    <string name="fgs">Monitorizarea continuă a bateriei</string>
+</resources>

@@ -1,0 +1,6 @@
+<resources>
+    <string name="w_values">MiliAmp: values</string>
+    <string name="w_graph">MiliAmp: 3-hour chart</string>
+    <string name="chart">Power chart</string>
+    <string name="fgs">Continuous battery monitoring</string>
+</resources>

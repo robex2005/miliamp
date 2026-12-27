@@ -1,0 +1,34 @@
+<resources>
+    <color name="bg">#15110F</color>
+    <color name="ic_bg">#251C33</color>
+    <style name="App" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#E9945C</item><item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">#15110F</item><item name="android:navigationBarColor">#221B17</item>
+    </style>
+    <color name="black">#000000</color>
+    <style name="Aod" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/black</item><item name="android:statusBarColor">#000000</item>
+        <item name="android:navigationBarColor">#000000</item><item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+    <style name="AppLight" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/bgLight</item>
+    </style>
+    <color name="bgLight">#F5F0EA</color>
+    <style name="D0"><item name="android:colorAccent">#E9945C</item><item name="android:colorControlActivated">#E9945C</item></style>
+    <style name="D1"><item name="android:colorAccent">#E8C15A</item><item name="android:colorControlActivated">#E8C15A</item></style>
+    <style name="D2"><item name="android:colorAccent">#A9C47F</item><item name="android:colorControlActivated">#A9C47F</item></style>
+    <style name="D3"><item name="android:colorAccent">#7DBFB2</item><item name="android:colorControlActivated">#7DBFB2</item></style>
+    <style name="D4"><item name="android:colorAccent">#8FB1E3</item><item name="android:colorControlActivated">#8FB1E3</item></style>
+    <style name="D5"><item name="android:colorAccent">#C3A0DC</item><item name="android:colorControlActivated">#C3A0DC</item></style>
+    <style name="D6"><item name="android:colorAccent">#E58FA5</item><item name="android:colorControlActivated">#E58FA5</item></style>
+    <style name="D7"><item name="android:colorAccent">#E6DED5</item><item name="android:colorControlActivated">#E6DED5</item></style>
+    <style name="L0"><item name="android:colorAccent">#A8521F</item><item name="android:colorControlActivated">#A8521F</item></style>
+    <style name="L1"><item name="android:colorAccent">#86630A</item><item name="android:colorControlActivated">#86630A</item></style>
+    <style name="L2"><item name="android:colorAccent">#55742A</item><item name="android:colorControlActivated">#55742A</item></style>
+    <style name="L3"><item name="android:colorAccent">#2E7F72</item><item name="android:colorControlActivated">#2E7F72</item></style>
+    <style name="L4"><item name="android:colorAccent">#2F62AE</item><item name="android:colorControlActivated">#2F62AE</item></style>
+    <style name="L5"><item name="android:colorAccent">#7B4BA3</item><item name="android:colorControlActivated">#7B4BA3</item></style>
+    <style name="L6"><item name="android:colorAccent">#B03A5B</item><item name="android:colorControlActivated">#B03A5B</item></style>
+    <style name="L7"><item name="android:colorAccent">#5E5348</item><item name="android:colorControlActivated">#5E5348</item></style>
+</resources>

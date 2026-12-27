@@ -1,0 +1,5 @@
+build/
+*.jks
+*.keystore
+*.jks.pass
+*.keystore.pass
