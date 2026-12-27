@@ -23,7 +23,8 @@ for i in zi.infolist():
 zo.writestr("classes.dex", open(dex, "rb").read(), zipfile.ZIP_DEFLATED)
 zo.close()
 P
-zipalign -f 4 build/p.apk build/MiliAmp-1.0-unsigned.apk
+VER=$(sed -n 's/.*versionName="\([^"]*\)".*/\1/p' AndroidManifest.xml)
+zipalign -f 4 build/p.apk build/MiliAmp-$VER-unsigned.apk
 [ "${1:-}" = unsigned ] && exit 0 # for F-Droid, which signs builds itself
 KS=${KEYSTORE:-miliamp.jks}; PF="$KS.pass"
 # password: from KEYSTORE_PASS or the file next to the key; the first build creates a new one
@@ -32,5 +33,7 @@ elif [ -f "$PF" ]; then PW=$(cat "$PF")
 elif [ -f "$KS" ]; then echo "Missing password for $KS (KEYSTORE_PASS or $PF)" >&2; exit 1
 else PW=$(openssl rand -hex 16); (umask 077; echo "$PW" > "$PF"); fi
 [ -f "$KS" ] || keytool -genkeypair -keystore "$KS" -storepass "$PW" -keypass "$PW" -alias miliamp -keyalg RSA -keysize 3072 -validity 10950 -dname CN=MiliAmp
-apksigner sign --ks "$KS" --ks-pass "pass:$PW" --min-sdk-version 26 --out build/MiliAmp-1.0.apk build/MiliAmp-1.0-unsigned.apk
-apksigner verify --verbose --min-sdk-version 26 build/MiliAmp-1.0.apk
+apksigner sign --ks "$KS" --ks-pass "pass:$PW" --min-sdk-version 26 --out build/MiliAmp-$VER.apk build/MiliAmp-$VER-unsigned.apk
+apksigner verify --verbose --min-sdk-version 26 build/MiliAmp-$VER.apk
+# updates install only over the same key
+apksigner verify --print-certs --min-sdk-version 26 build/MiliAmp-$VER.apk 2>/dev/null | grep -q 27fdb18958c6867a56d4e62305afe0eb3a2ecfbd5b1c931f6db65c868991a110 || echo "WARNING: not signed with the official MiliAmp key. This APK will NOT install over the released app." >&2
