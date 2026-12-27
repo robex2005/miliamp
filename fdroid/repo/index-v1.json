@@ -1,0 +1,114 @@
+{
+  "repo": {
+    "timestamp": 1798390319000,
+    "version": 20002,
+    "name": "MiliAmp",
+    "icon": "icon.png",
+    "address": "https://robex2005.github.io/miliamp/fdroid/repo",
+    "description": "Battery current, power and health on Android. Official repository of the MiliAmp app."
+  },
+  "requests": {
+    "install": [],
+    "uninstall": []
+  },
+  "apps": [
+    {
+      "authorName": "robex2005",
+      "categories": [
+        "System"
+      ],
+      "changelog": "https://github.com/robex2005/miliamp/blob/main/CHANGELOG.md",
+      "suggestedVersionName": "1.0",
+      "suggestedVersionCode": "1",
+      "issueTracker": "https://github.com/robex2005/miliamp/issues",
+      "license": "GPL-3.0-only",
+      "name": "MiliAmp",
+      "sourceCode": "https://github.com/robex2005/miliamp",
+      "added": 1798390317000,
+      "packageName": "io.github.robex2005.miliamp",
+      "lastUpdated": 1798390317000,
+      "localized": {
+        "en-US": {
+          "description": "MiliAmp shows how much current flows into or out of the battery, remembers every charge and puts the numbers on an always-on screen.\n\n* Live power, current, voltage, temperature and time left, with charts\n* Drain rate with the screen on and with the screen off\n* History by day and by session, CSV export\n* 60-second charger test and charger comparison\n* Capacity estimated from your charges\n* Always On Display with 5 styles and automatic brightness\n* Level and temperature alerts, floating window, two widgets\n* Romanian and English, light, dark and OLED themes\n\nNo ads, no account and no internet permission.\n\nPower is measured at the battery, not at the wall. Accuracy depends on what the phone reports.\n",
+          "icon": "icon_wqntlNShicFZqVAr9Q17KyYrkycKA7FfcccuKNn_QEQ=.png",
+          "name": "MiliAmp",
+          "phoneScreenshots": [
+            "1.png",
+            "2.png",
+            "3.png",
+            "4.png",
+            "5.png"
+          ],
+          "summary": "Battery current, power and health, with an Always On Display",
+          "whatsNew": "First public release.\n"
+        },
+        "ro": {
+          "description": "MiliAmp arat\u0103 c\u00e2t curent intr\u0103 \u00een baterie sau iese din ea, \u021bine minte fiecare \u00eenc\u0103rcare \u0219i afi\u0219eaz\u0103 datele pe un ecran mereu aprins.\n\n* Putere, curent, tensiune, temperatur\u0103 \u0219i timp r\u0103mas \u00een timp real, cu grafice\n* Ritm de consum cu ecranul pornit \u0219i cu ecranul oprit\n* Istoric pe zile \u0219i pe sesiuni, export CSV\n* Test de \u00eenc\u0103rc\u0103tor de 60 de secunde \u0219i compara\u021bie \u00eentre \u00eenc\u0103rc\u0103toare\n* Capacitate estimat\u0103 din \u00eenc\u0103rc\u0103ri\n* Always On Display cu 5 stiluri \u0219i luminozitate automat\u0103\n* Alarme pentru nivel \u0219i temperatur\u0103, fereastr\u0103 flotant\u0103, dou\u0103 widgeturi\n* Rom\u00e2n\u0103 \u0219i englez\u0103, teme deschis\u0103, \u00eentunecat\u0103 \u0219i OLED\n\nF\u0103r\u0103 reclame, f\u0103r\u0103 cont \u0219i f\u0103r\u0103 permisiune de internet.\n\nPuterea este cea m\u0103surat\u0103 la baterie, nu la priz\u0103. Precizia depinde de ce raporteaz\u0103 telefonul.\n",
+          "icon": "icon_wqntlNShicFZqVAr9Q17KyYrkycKA7FfcccuKNn_QEQ=.png",
+          "name": "MiliAmp",
+          "phoneScreenshots": [
+            "1.png",
+            "2.png",
+            "3.png",
+            "4.png",
+            "5.png"
+          ],
+          "summary": "Curentul, puterea \u0219i s\u0103n\u0103tatea bateriei, cu Always On Display",
+          "whatsNew": "Prima versiune public\u0103.\n"
+        }
+      }
+    }
+  ],
+  "packages": {
+    "io.github.robex2005.miliamp": [
+      {
+        "added": 1798390317000,
+        "apkName": "MiliAmp-1.0.apk",
+        "hash": "61bf978868497bd97d68b618ec31ae28823ad771295c2b6888353cd699deaee8",
+        "hashType": "sha256",
+        "minSdkVersion": 26,
+        "packageName": "io.github.robex2005.miliamp",
+        "sig": "16dbf0c53e8d5281829e12ad0e6638f2",
+        "signer": "27fdb18958c6867a56d4e62305afe0eb3a2ecfbd5b1c931f6db65c868991a110",
+        "size": 112253,
+        "targetSdkVersion": 34,
+        "uses-permission": [
+          [
+            "android.permission.FOREGROUND_SERVICE",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+            null
+          ],
+          [
+            "android.permission.POST_NOTIFICATIONS",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            null
+          ],
+          [
+            "android.permission.SYSTEM_ALERT_WINDOW",
+            null
+          ],
+          [
+            "android.permission.PACKAGE_USAGE_STATS",
+            null
+          ],
+          [
+            "android.permission.WAKE_LOCK",
+            null
+          ],
+          [
+            "android.permission.TURN_SCREEN_ON",
+            null
+          ]
+        ],
+        "versionCode": 1,
+        "versionName": "1.0"
+      }
+    ]
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "repo": {
+    "name": {
+      "en-US": "MiliAmp"
+    },
+    "description": {
+      "en-US": "Battery current, power and health on Android. Official repository of the MiliAmp app."
+    },
+    "icon": {
+      "en-US": {
+        "name": "/icons/icon.png",
+        "sha256": "3d12d3257b14f9d647948cffdecc362e773410aad7e823cd8c9427a8c65e7381",
+        "size": 23930
+      }
+    },
+    "address": "https://robex2005.github.io/miliamp/fdroid/repo",
+    "timestamp": 1798390319000,
+    "categories": {
+      "System": {
+        "name": {
+          "en-US": "System"
+        }
+      }
+    }
+  },
+  "packages": {
+    "io.github.robex2005.miliamp": {
+      "metadata": {
+        "added": 1798390317000,
+        "categories": [
+          "System"
+        ],
+        "changelog": "https://github.com/robex2005/miliamp/blob/main/CHANGELOG.md",
+        "issueTracker": "https://github.com/robex2005/miliamp/issues",
+        "lastUpdated": 1798390317000,
+        "license": "GPL-3.0-only",
+        "sourceCode": "https://github.com/robex2005/miliamp",
+        "screenshots": {
+          "phone": {
+            "en-US": [
+              {
+                "name": "/io.github.robex2005.miliamp/en-US/phoneScreenshots/1.png",
+                "sha256": "16586d5507c6fc187ef0dc918f24b6ed0e6ebb2685de984d55b6806d6a1aefc7",
+                "size": 151229
+              },
+              {
+                "name": "/io.github.robex2005.miliamp/en-US/phoneScreenshots/2.png",
+                "sha256": "4d89dc11f5317256b72bc9b5d25510cc1881f3544ca425552d60d8cab3d273fa",
+                "size": 98090
+              },
+              {
+                "name": "/io.github.robex2005.miliamp/en-US/phoneScreenshots/3.png",
+                "sha256": "08f0256bec2f722dd52f534ca1d8479aa8d6da7e3b0a9b08b565c359ac290f47",
+                "size": 105105
+              },
+              {
+                "name": "/io.github.robex2005.miliamp/en-US/phoneScreenshots/4.png",
+                "sha256": "4d9229c8ca89f53c9747d18c7570062e9eb040b52126b4532f8f7bbbe00feda0",
+                "size": 186742
+              },
+              {
+                "name": "/io.github.robex2005.miliamp/en-US/phoneScreenshots/5.png",
+                "sha256": "00df6f41b437aa3678edf77439131c3109ae35c54a3b3f50fe93596f5c9a9912",
+                "size": 136331
+              }
+            ],
+            "ro": [
+              {
+                "name": "/io.github.robex2005.miliamp/ro/phoneScreenshots/1.png",
+                "sha256": "03e76b1e9d351c8dc37e8022276edafe6361c985c861d1e4245d2896ff4e37dc",
+                "size": 151879
+              },
+              {
+                "name": "/io.github.robex2005.miliamp/ro/phoneScreenshots/2.png",
+                "sha256": "2f7d4dd7f75c189e1d301462eebc12e0e727b7c7aef328fb9c278f4d5d740c2b",
+                "size": 90492
+              },
+              {
+                "name": "/io.github.robex2005.miliamp/ro/phoneScreenshots/3.png",
+                "sha256": "7ea4ab40d27fd3866537e807df417d3fca08d14ae3eb9289d0e6797836b75ef2",
+                "size": 104845
+              },
+              {
+                "name": "/io.github.robex2005.miliamp/ro/phoneScreenshots/4.png",
+                "sha256": "26078526d6f391bb6b1605f2a219e7c0521e4ba0ffeb79372b6ce5d68aeb8e56",
+                "size": 180082
+              },
+              {
+                "name": "/io.github.robex2005.miliamp/ro/phoneScreenshots/5.png",
+                "sha256": "9b2de8c01321133703eedac1766d6a439c7e1ae92dce51df2c1254caac16b49d",
+                "size": 134698
+              }
+            ]
+          }
+        },
+        "authorName": "robex2005",
+        "name": {
+          "en-US": "MiliAmp"
+        },
+        "summary": {
+          "en-US": "Battery current, power and health, with an Always On Display",
+          "ro": "Curentul, puterea și sănătatea bateriei, cu Always On Display"
+        },
+        "description": {
+          "en-US": "MiliAmp shows how much current flows into or out of the battery, remembers every charge and puts the numbers on an always-on screen.\n\n* Live power, current, voltage, temperature and time left, with charts\n* Drain rate with the screen on and with the screen off\n* History by day and by session, CSV export\n* 60-second charger test and charger comparison\n* Capacity estimated from your charges\n* Always On Display with 5 styles and automatic brightness\n* Level and temperature alerts, floating window, two widgets\n* Romanian and English, light, dark and OLED themes\n\nNo ads, no account and no internet permission.\n\nPower is measured at the battery, not at the wall. Accuracy depends on what the phone reports.\n",
+          "ro": "MiliAmp arată cât curent intră în baterie sau iese din ea, ține minte fiecare încărcare și afișează datele pe un ecran mereu aprins.\n\n* Putere, curent, tensiune, temperatură și timp rămas în timp real, cu grafice\n* Ritm de consum cu ecranul pornit și cu ecranul oprit\n* Istoric pe zile și pe sesiuni, export CSV\n* Test de încărcător de 60 de secunde și comparație între încărcătoare\n* Capacitate estimată din încărcări\n* Always On Display cu 5 stiluri și luminozitate automată\n* Alarme pentru nivel și temperatură, fereastră flotantă, două widgeturi\n* Română și engleză, teme deschisă, întunecată și OLED\n\nFără reclame, fără cont și fără permisiune de internet.\n\nPuterea este cea măsurată la baterie, nu la priză. Precizia depinde de ce raportează telefonul.\n"
+        },
+        "icon": {
+          "en-US": {
+            "name": "/io.github.robex2005.miliamp/en-US/icon_wqntlNShicFZqVAr9Q17KyYrkycKA7FfcccuKNn_QEQ=.png",
+            "sha256": "c2a9ed94d4a189c159a9502bf50d7b2b262b93270a03b15f71c72e28d9ff4044",
+            "size": 16415
+          },
+          "ro": {
+            "name": "/io.github.robex2005.miliamp/ro/icon_wqntlNShicFZqVAr9Q17KyYrkycKA7FfcccuKNn_QEQ=.png",
+            "sha256": "c2a9ed94d4a189c159a9502bf50d7b2b262b93270a03b15f71c72e28d9ff4044",
+            "size": 16415
+          }
+        },
+        "preferredSigner": "27fdb18958c6867a56d4e62305afe0eb3a2ecfbd5b1c931f6db65c868991a110"
+      },
+      "versions": {
+        "61bf978868497bd97d68b618ec31ae28823ad771295c2b6888353cd699deaee8": {
+          "added": 1798390317000,
+          "file": {
+            "name": "/MiliAmp-1.0.apk",
+            "sha256": "61bf978868497bd97d68b618ec31ae28823ad771295c2b6888353cd699deaee8",
+            "size": 112253
+          },
+          "manifest": {
+            "versionName": "1.0",
+            "versionCode": 1,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 34
+            },
+            "signer": {
+              "sha256": [
+                "27fdb18958c6867a56d4e62305afe0eb3a2ecfbd5b1c931f6db65c868991a110"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.SYSTEM_ALERT_WINDOW"
+              },
+              {
+                "name": "android.permission.PACKAGE_USAGE_STATS"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.TURN_SCREEN_ON"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

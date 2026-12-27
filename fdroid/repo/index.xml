@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<fdroid>
+	<repo icon="icon.png" name="MiliAmp" pubkey="308204e4308202cca003020102020900d18a15357fe22dd9300d06092a864886f70d01010c0500301f311d301b060355040313144d696c69416d7020462d44726f6964207265706f3020170d3236313232373136353132375a180f32303536313231393136353132375a301f311d301b060355040313144d696c69416d7020462d44726f6964207265706f30820222300d06092a864886f70d01010105000382020f003082020a0282020100aba5a4dca39f6a6b3fc4af5fb842ac48a00f80a77db81edea616fabc79dc96254c67cb7ea989b82503c8f7f7bc01801091c6b8c36d0a943a129247c0aa5c638aa2d72e55ce222cf41ae4ae7ff6bf48376001a52bfb8c7ff3f66ab08b5ba41a89c4259804f0bbaa2d0b9471923caa25ba6f2d7629f47befda0d51cb873d973b4ceb68f7009eeeaeae01d7617ae4efa11c8aca33c310cf56514bf28beae64edec06be16d53ed86fb448545769b181b825fe5e2abdb2fed133f87d570586e22f67464437a668efcaf99ae9c32edf1b216839670b65f46520e8ee17550864517a4867761354e00d2a1e327dd202488610f4f9fd18a57e13768be7594a0f093a5198da52cbda98d0d56813e29de2f8971737146c8fafc742dce71010330b4ea9f697e70090ddb34a9991365614406cf68401002f38582471359e4dc28a4989bde5ef4655ba02b7b27ccafbd652306ffc431a0a5d2c1bfd3975e8dfff13bc78950e73955ef635c487164630998a0eb037ce4c7b20a11f9fc0a54f375e4a6fed511bcd26a5de9435e38c9f17912dee1e6db69d8f494818f0be67bfecb0f26332a5f727710ec1ed440c12b658ba175cb691a79e674e9c8991c3342cc503fb28559236c5d8672f7336d22c227c846ac8f689dfc327132a5aefa7833f4076a7efe82580068e90758631f5e0f2ac74b0cf388c18405db545413b81f1dfbb01b866ad58b40c50203010001a321301f301d0603551d0e041604146f74934ee4292a8cab9c0ae3457e8f8984ddff3e300d06092a864886f70d01010c050003820201008d711d417b4e876436bb3a62ce4c4c3d52415a0f58fa1b8f4c762c5571171cb090f3fead7fadf5fd739ace07273c12a8f36736511ee9187447d2e6c2ff1c90fa5b65e08a3831e8e5eec000fab4569836700d8817bb619314f27547c2d5ba46538e55f263225dab94381e55457753bfed623aaec9255028be7c4f2672a4992c2bcc04f57fb587f086cc6359cb3862aeacfac003d75479aa82a078daa5a00b59c5da524b19ebcb55b450de72a5b4083fd5bc77307ed63e6a4d498d149ddb85d712df167eecdfd3e918269d86a126b9d1c37adda093363a6bd224a5ad3b065d9e4ebee6ae944662430091819bec078466992d14dd12facf83cb06b195d3bb1333b9657f96a8c45d96a0509b2f5c02c7aa42b6f30b69dbd3ff34c53012bfa9b70634bafcd6b48c7b789e941f21faa42255b6358266c940e4799df0d1ed218d78948b4be7a23f76da194c61d38e52ec8d76ef01f724293b29bfa5a25aeeea2c86eb6ef8deaf016b5a5308fa974c52d99057154e59d63c5ce89c7f11f63b88f87ddb3c4e069ebdae885c85ded4276c0b2d82ecd7d2c4ebd651324ee25b4f6ad0a2d0fa972b2aace980bbd533afff0334239554723133f93ca245ef041e0321183839dad8072d11d113343ac32feec0d7adb6749a18a8717742a11a2a084c3d7f72377db1841f68bb42585e94d9c2bfa0eadb3b1cfac1872aa13dbf334e07e9697d62a4" timestamp="1798390319" url="https://robex2005.github.io/miliamp/fdroid/repo" version="20002">
+		<description>Battery current, power and health on Android. Official repository of the MiliAmp app.</description>
+	</repo>
+	<application id="io.github.robex2005.miliamp">
+		<id>io.github.robex2005.miliamp</id>
+		<added>2026-12-27</added>
+		<lastupdated>2026-12-27</lastupdated>
+		<name>MiliAmp</name>
+		<summary>Battery current, power and health, with an Always On Display</summary>
+		<desc>MiliAmp shows how much current flows into or out of the battery, remembers every charge and puts the numbers on an always-on screen.
+
+* Live power, current, voltage, temperature and time left, with charts
+* Drain rate with the screen on and with the screen off
+* History by day and by session, CSV export
+* 60-second charger test and charger comparison
+* Capacity estimated from your charges
+* Always On Display with 5 styles and automatic brightness
+* Level and temperature alerts, floating window, two widgets
+* Romanian and English, light, dark and OLED themes
+
+No ads, no account and no internet permission.
+
+Power is measured at the battery, not at the wall. Accuracy depends on what the phone reports.
+</desc>
+		<license>GPL-3.0-only</license>
+		<categories>System</categories>
+		<category>System</category>
+		<web></web>
+		<source>https://github.com/robex2005/miliamp</source>
+		<tracker>https://github.com/robex2005/miliamp/issues</tracker>
+		<changelog>https://github.com/robex2005/miliamp/blob/main/CHANGELOG.md</changelog>
+		<author>robex2005</author>
+		<marketversion>1.0</marketversion>
+		<marketvercode>1</marketvercode>
+		<package>
+			<version>1.0</version>
+			<versioncode>1</versioncode>
+			<apkname>MiliAmp-1.0.apk</apkname>
+			<hash type="sha256">61bf978868497bd97d68b618ec31ae28823ad771295c2b6888353cd699deaee8</hash>
+			<size>112253</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>34</targetSdkVersion>
+			<added>2026-12-27</added>
+			<sig>16dbf0c53e8d5281829e12ad0e6638f2</sig>
+			<permissions>FOREGROUND_SERVICE,FOREGROUND_SERVICE_SPECIAL_USE,PACKAGE_USAGE_STATS,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,SYSTEM_ALERT_WINDOW,TURN_SCREEN_ON,WAKE_LOCK</permissions>
+		</package>
+	</application>
+</fdroid>
