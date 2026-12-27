@@ -127,7 +127,7 @@ sudo apt install default-jdk aapt apksigner zipalign dalvik-exchange libandroid-
 
 ## Changelog and license
 
-Versions in [CHANGELOG.md](CHANGELOG.md) (in Romanian). License **GPL-3.0**.
+Versions in [CHANGELOG.md](CHANGELOG.md). License **GPL-3.0**.
 
 ---
 

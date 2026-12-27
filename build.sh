@@ -24,12 +24,12 @@ zo.writestr("classes.dex", open(dex, "rb").read(), zipfile.ZIP_DEFLATED)
 zo.close()
 P
 zipalign -f 4 build/p.apk build/MiliAmp-1.0-unsigned.apk
-[ "${1:-}" = unsigned ] && exit 0 # pentru F-Droid, care semneaza singur
+[ "${1:-}" = unsigned ] && exit 0 # for F-Droid, which signs builds itself
 KS=${KEYSTORE:-miliamp.jks}; PF="$KS.pass"
-# parola: din KEYSTORE_PASS sau din fisierul de langa cheie; la prima compilare se creeaza una noua
+# password: from KEYSTORE_PASS or the file next to the key; the first build creates a new one
 if [ -n "${KEYSTORE_PASS:-}" ]; then PW=$KEYSTORE_PASS
 elif [ -f "$PF" ]; then PW=$(cat "$PF")
-elif [ -f "$KS" ]; then echo "Lipseste parola pentru $KS (KEYSTORE_PASS sau $PF)" >&2; exit 1
+elif [ -f "$KS" ]; then echo "Missing password for $KS (KEYSTORE_PASS or $PF)" >&2; exit 1
 else PW=$(openssl rand -hex 16); (umask 077; echo "$PW" > "$PF"); fi
 [ -f "$KS" ] || keytool -genkeypair -keystore "$KS" -storepass "$PW" -keypass "$PW" -alias miliamp -keyalg RSA -keysize 3072 -validity 10950 -dname CN=MiliAmp
 apksigner sign --ks "$KS" --ks-pass "pass:$PW" --min-sdk-version 26 --out build/MiliAmp-1.0.apk build/MiliAmp-1.0-unsigned.apk

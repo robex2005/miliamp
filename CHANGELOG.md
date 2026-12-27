@@ -1,6 +1,21 @@
+# Changelog
+
+## 1.0 – 27 December 2026
+
+First public release.
+
+- Live power, current, voltage, temperature and time left, with detail pages.
+- Daily history, sessions, charger test and estimated capacity.
+- Drain rate with the screen on and off, estimated use per app.
+- Always On Display with 5 styles, automatic brightness and shortcuts.
+- Alerts, floating window, 2 widgets, CSV export.
+- Romanian and English, themes, colors, fonts and text sizes.
+
+---
+
 # Istoric
 
-## 1.0 – 27.12.2026
+## 1.0 – 27 decembrie 2026
 
 Prima versiune publică.
 

@@ -8,13 +8,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y default-jdk aapt apksigner zipalign dalvik-exchange libandroid-23-java android-framework-res
-      - name: Teste
+      - name: Tests
         run: |
           mkdir -p /tmp/t
           javac -encoding UTF-8 -d /tmp/t src/io/github/robex2005/miliamp/Core.java src/io/github/robex2005/miliamp/L.java test/CoreTest.java
           java -cp /tmp/t CoreTest
-      - name: Compilare
+      - name: Build
         run: ./build.sh
-      # semnat cu o cheie temporara: bun de verificat, nu de instalat peste versiunea din Releases
+      # signed with a temporary key: fine for checking, not for installing over the Releases version
       - uses: actions/upload-artifact@v4
         with: { name: MiliAmp-test, path: build/MiliAmp-*.apk }
