@@ -58,6 +58,8 @@ MiliAmp shows how much current flows into or out of the battery, remembers every
 1. Download the APK from [Releases](https://github.com/robex2005/miliamp/releases/latest).
 2. Open it on your phone and allow installs from that source.
 
+**With updates, through F-Droid:** open [robex2005.github.io/miliamp](https://robex2005.github.io/miliamp/) on your phone and tap **Add repository**, then install MiliAmp from the F-Droid app. This is the app's own repository, not the main F-Droid catalog. The APK is the same as in Releases.
+
 Requires Android **8.0** or newer. Developed on a Samsung Galaxy S26 Ultra; on other phones, current readings depend on what the manufacturer reports.
 
 ## First run
@@ -175,6 +177,8 @@ MiliAmp arată cât curent intră în baterie sau iese din ea, ține minte fieca
 
 1. Descarcă APK-ul din [Releases](https://github.com/robex2005/miliamp/releases/latest).
 2. Deschide-l pe telefon și permite instalarea din sursa respectivă.
+
+**Cu actualizări, prin F-Droid:** deschide [robex2005.github.io/miliamp](https://robex2005.github.io/miliamp/) pe telefon și apasă **Add repository**, apoi instalează MiliAmp din aplicația F-Droid. E depozitul propriu al aplicației, nu catalogul principal F-Droid. APK-ul e același cu cel din Releases.
 
 Cerințe: Android **8.0** sau mai nou. Aplicația e dezvoltată pe Samsung Galaxy S26 Ultra; pe alte telefoane, citirea curentului depinde de ce raportează producătorul.
 
