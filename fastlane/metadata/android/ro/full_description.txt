@@ -1,0 +1,14 @@
+MiliAmp arată cât curent intră în baterie sau iese din ea, ține minte fiecare încărcare și afișează datele pe un ecran mereu aprins.
+
+* Putere, curent, tensiune, temperatură și timp rămas în timp real, cu grafice
+* Ritm de consum cu ecranul pornit și cu ecranul oprit
+* Istoric pe zile și pe sesiuni, export CSV
+* Test de încărcător de 60 de secunde și comparație între încărcătoare
+* Capacitate estimată din încărcări
+* Always On Display cu 5 stiluri și luminozitate automată
+* Alarme pentru nivel și temperatură, fereastră flotantă, două widgeturi
+* Română și engleză, teme deschisă, întunecată și OLED
+
+Fără reclame, fără cont și fără permisiune de internet.
+
+Puterea este cea măsurată la baterie, nu la priză. Precizia depinde de ce raportează telefonul.

@@ -11,7 +11,7 @@ jobs:
       - name: Teste
         run: |
           mkdir -p /tmp/t
-          javac -encoding UTF-8 -d /tmp/t src/ro/miliamp/app/Core.java src/ro/miliamp/app/L.java test/CoreTest.java
+          javac -encoding UTF-8 -d /tmp/t src/io/github/robex2005/miliamp/Core.java src/io/github/robex2005/miliamp/L.java test/CoreTest.java
           java -cp /tmp/t CoreTest
       - name: Compilare
         run: ./build.sh

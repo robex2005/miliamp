@@ -1,0 +1,1 @@
+Battery current, power and health, with an Always On Display

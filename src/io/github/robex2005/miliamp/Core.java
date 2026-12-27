@@ -1,4 +1,4 @@
-package ro.miliamp.app;
+package io.github.robex2005.miliamp;
 
 import java.util.ArrayList;
 import java.util.HashMap;

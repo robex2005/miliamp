@@ -1,0 +1,14 @@
+MiliAmp shows how much current flows into or out of the battery, remembers every charge and puts the numbers on an always-on screen.
+
+* Live power, current, voltage, temperature and time left, with charts
+* Drain rate with the screen on and with the screen off
+* History by day and by session, CSV export
+* 60-second charger test and charger comparison
+* Capacity estimated from your charges
+* Always On Display with 5 styles and automatic brightness
+* Level and temperature alerts, floating window, two widgets
+* Romanian and English, light, dark and OLED themes
+
+No ads, no account and no internet permission.
+
+Power is measured at the battery, not at the wall. Accuracy depends on what the phone reports.

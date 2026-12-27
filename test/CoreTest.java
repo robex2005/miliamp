@@ -1,4 +1,4 @@
-import ro.miliamp.app.Core;
+import io.github.robex2005.miliamp.Core;
 import java.util.*;
 public class CoreTest {
     static int n;

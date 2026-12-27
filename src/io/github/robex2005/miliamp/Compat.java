@@ -1,4 +1,4 @@
-package ro.miliamp.app;
+package io.github.robex2005.miliamp;
 
 import android.app.Notification;
 import android.app.NotificationManager;
