@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1
+## 1.1 – 29 December 2026
 
 - Always On Display: choose whether it stays on or disappears once charged, at 100% or at the charge limit set on the phone.
 - The app now recognizes the charge limit and shows when it has been reached.
@@ -21,7 +21,7 @@ First public release.
 
 # Istoric
 
-## 1.1
+## 1.1 – 29 decembrie 2026
 
 - Always On Display: alegi dacă rămâne sau dispare după încărcare, la 100% sau la limita stabilită în telefon.
 - Aplicația recunoaște limita de încărcare și arată când a fost atinsă.
