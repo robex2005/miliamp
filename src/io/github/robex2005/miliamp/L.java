@@ -334,5 +334,8 @@ final class L {
         p("Informația ", "Info ");
         p("Versiune", "Version");
         p("Licență", "License");
+        p("La 100%", "At 100%");
+        p("Rămâne", "Stays on");
+        p("Dispare", "Disappears");
     }
 }

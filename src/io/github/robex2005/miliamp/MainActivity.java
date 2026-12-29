@@ -618,6 +618,7 @@ public final class MainActivity extends Activity implements BatteryService.Liste
         LinearLayout c = section(1, L.t("Când apare"));
         choice(c, L.t("La stingerea ecranului"), "aod", L.a(AodActivity.MODES), 0);
         choice(c, L.t("Program"), "aodHours", L.a(AodActivity.HOURS), 0);
+        choice(c, L.t("La 100%"), "aodFull", L.a(AodActivity.AT_FULL), 0);
         toggle(c, L.t("Deschide imediat la conectare"), "dockAuto");
 
         c = section(2, L.t("Aspect"));

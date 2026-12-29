@@ -82,6 +82,7 @@ The **AOD** tab has a preview that uses your real battery values.
 | Option | Description |
 |--------|-------------|
 | When it appears | off, while charging or always, with a schedule |
+| At 100% | stays on or disappears |
 | Style | Ring, Column, Wave, Segments, Dots |
 | Info | three of your choice, the same in every style |
 | Brightness | automatic, from the light sensor, or fixed, with dimming |
@@ -202,6 +203,7 @@ Tabul **AOD** are previzualizare cu valorile reale ale bateriei.
 | Opțiune | Descriere |
 |---------|-----------|
 | Când apare | oprit, la încărcare sau mereu, cu program orar |
+| La 100% | rămâne sau dispare |
 | Stil | Inel, Coloană, Undă, Segmente, Puncte |
 | Informații | trei la alegere, aceleași la toate stilurile |
 | Luminozitate | automată, după senzorul de lumină, sau fixă, cu estompare |

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1
+
+- Always On Display: choose whether it stays on or disappears at 100%.
+
 ## 1.0 – 27 December 2026
 
 First public release.
@@ -14,6 +18,10 @@ First public release.
 ---
 
 # Istoric
+
+## 1.1
+
+- Always On Display: alegi dacă rămâne sau dispare la 100%.
 
 ## 1.0 – 27 decembrie 2026
 

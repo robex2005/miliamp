@@ -53,6 +53,11 @@ public class CoreTest {
         eq("%/h pornit", Core.rate(bs[0], bs[1], 5000), -2, .001); eq("%/h oprit", Core.rate(bs[2], bs[3], 5000), -.2, .001);
         eq("prea putin", Float.isNaN(Core.rate(5, 1000, 5000)) ? 1 : 0, 1, 0);
         int[] night = {22, 7};
+        // 99 -> 100 -> 99 (reincarcare) -> 94 -> deconectat la 100
+        boolean ch = false; StringBuilder seq = new StringBuilder();
+        for (int lv : new int[]{99, 100, 99, 95, 94, 99, 100}) { ch = Core.charged(ch, true, lv); seq.append(ch ? 1 : 0); }
+        eq("incarcat complet", Integer.parseInt(seq.toString()), 111001, 0);
+        eq("deconectat", Core.charged(true, false, 100) ? 1 : 0, 0, 0);
         eq("ore", (Core.inHours(23, night) ? 1 : 0) + (Core.inHours(6, night) ? 1 : 0) + (Core.inHours(7, night) ? 10 : 0) + (Core.inHours(12, new int[]{0, 24}) ? 1 : 0), 3, 0);
         System.out.println(n + " teste OK");
     }

@@ -187,6 +187,14 @@ public final class Core {
         return full <= 0 || ms < 180000 ? Float.NaN : (float) (mah * 100 / full / (ms / 3600000));
     }
 
+    /**
+     * Incarcare incheiata: adevarat de la 100% pana la deconectare. Telefonul mai coboara la 99% si reincarca,
+     * de aceea se reia abia sub 95%.
+     */
+    public static boolean charged(boolean was, boolean plugged, int level) {
+        return plugged && (level >= 100 || (was && level >= 95));
+    }
+
     /** Setari sterse la resetarea AOD. "aod" (pornit/oprit) se pastreaza. */
     public static boolean aodSetting(String key) {
         return (key.startsWith("aod") && key.length() > 3) || key.startsWith("fx") || key.equals("dockAuto");

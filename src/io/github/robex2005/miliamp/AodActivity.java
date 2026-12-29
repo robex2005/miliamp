@@ -34,6 +34,8 @@ public final class AodActivity extends Activity implements SensorEventListener {
     static final String[] HOURS = {"Tot timpul", "22:00 – 07:00", "23:00 – 07:00", "07:00 – 23:00"};
     private static final int[][] SPAN = {{0, 24}, {22, 7}, {23, 7}, {7, 23}};
     private static final int[] LIMIT_MIN = {0, 10, 30, 60};
+    /** Ce face AOD-ul cand bateria ajunge la 100%. */
+    static final String[] AT_FULL = {"Rămâne", "Dispare"};
     static final String[] WAITS = {"30 de secunde", "1 minut", "5 minute", "15 minute", "Niciodată"};
     private static final int[] WAIT_SEC = {30, 60, 300, 900, 0};
     static AodActivity current;
@@ -160,7 +162,7 @@ public final class AodActivity extends Activity implements SensorEventListener {
     private final AodDraw.Data data = new AodDraw.Data();
     private SharedPreferences p;
     private Face face;
-    private boolean covered, preview, plugged0;
+    private boolean covered, gone, preview, plugged0;
     private IconPainter icons;
     private float dx, dy;
     private IconPainter.App waiting;
@@ -174,10 +176,23 @@ public final class AodActivity extends Activity implements SensorEventListener {
         @Override public void run() { getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); }
     };
 
+    private static boolean hiddenAtFull(Context c, boolean plugged) {
+        return plugged && BatteryService.charged && Reader.prefs(c).getInt("aodFull", 0) == 1;
+    }
+    /** Ecran negru imediat, apoi se stinge singur. Inchiderea directa ar aprinde ecranul de blocare. */
+    private void vanish(boolean on) {
+        if (gone == on) return;
+        gone = on;
+        if (on) { getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); dimming = true; dim = 1; }
+        else getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        apply(true);
+    }
+
     static boolean wanted(Context c, boolean plugged) {
         int m = Reader.prefs(c).getInt("aod", 0);
         int now = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
         if (!Core.inHours(now, SPAN[Reader.prefs(c).getInt("aodHours", 0)])) return false;
+        if (hiddenAtFull(c, plugged)) return false;
         return (m == 2 || (m == 1 && plugged)) && Settings.canDrawOverlays(c);
     }
 
@@ -199,11 +214,12 @@ public final class AodActivity extends Activity implements SensorEventListener {
         apply(true); // pana la prima citire: nivelul de intuneric
         final GestureDetector g = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
             @Override public boolean onDown(MotionEvent e) {
+                if (gone) { finish(); return true; }
                 touched();
                 return true;
             }
             @Override public void onLongPress(MotionEvent e) {
-                if (covered) return;
+                if (covered || gone) return;
                 float x = e.getX() - dx, y = e.getY() - dy;
                 int k = AodDraw.hitTool(data, x, y), n = AodDraw.hitApp(data, x, y);
                 if (k != 0) tool(k); else if (n >= 0 && n < icons.apps.size()) openApp(icons.apps.get(n));
@@ -326,6 +342,7 @@ public final class AodActivity extends Activity implements SensorEventListener {
     void onSnap(Reader.Snap s) {
         if (plugged0 && !s.plugged && !preview && !wanted(this, false)) { finish(); return; }
         if (s.plugged) plugged0 = true;
+        vanish(!preview && hiddenAtFull(this, s.plugged));
         fill(this, data, s, full);
         face.invalidate();
     }
@@ -333,7 +350,7 @@ public final class AodActivity extends Activity implements SensorEventListener {
     private final class Face extends View {
         Face(Context c) { super(c); }
         @Override protected void onDraw(Canvas c) {
-            if (covered) return;
+            if (covered || gone) return;
             // deriva continua contra burn-in: sub 1 dp pe minut, deci miscarea nu se observa
             float d = getResources().getDisplayMetrics().density;
             double t = System.currentTimeMillis() / 60000.0;

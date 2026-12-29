@@ -31,6 +31,8 @@ public final class BatteryService extends Service {
     /** Ultimele 5 minute, pentru graficul live. */
     static final ArrayDeque<Core.Sample> live = new ArrayDeque<Core.Sample>();
     static Reader.Snap last;
+    /** Incarcat complet de la ultima conectare. */
+    static boolean charged;
     static Listener listener;
     static BatteryService running;
 
@@ -212,6 +214,7 @@ public final class BatteryService extends Service {
         if (s == null) return;
         boolean flip = last != null && last.plugged != s.plugged;
         last = s;
+        charged = Core.charged(charged, s.plugged, s.s.level);
         if (flip) live.clear();
         if (!s.stale) live.addLast(s.s);
         while (!live.isEmpty() && live.getFirst().t < s.s.t - 300000) live.removeFirst();
@@ -302,6 +305,7 @@ public final class BatteryService extends Service {
 
     private void connected() {
         if (!p.getBoolean("dockAuto", false) || !Settings.canDrawOverlays(this)) return;
+        if (p.getInt("aodFull", 0) == 1 && last != null && last.s.level >= 100) return;
         if (AodActivity.current == null) openAod();
     }
 
