@@ -14,7 +14,7 @@
       }
     },
     "address": "https://robex2005.github.io/miliamp/fdroid/repo",
-    "timestamp": 1798390319000,
+    "timestamp": 1798566583000,
     "categories": {
       "System": {
         "name": {
@@ -32,7 +32,7 @@
         ],
         "changelog": "https://github.com/robex2005/miliamp/blob/main/CHANGELOG.md",
         "issueTracker": "https://github.com/robex2005/miliamp/issues",
-        "lastUpdated": 1798390317000,
+        "lastUpdated": 1798566581000,
         "license": "GPL-3.0-only",
         "sourceCode": "https://github.com/robex2005/miliamp",
         "screenshots": {
@@ -120,6 +120,53 @@
         "preferredSigner": "27fdb18958c6867a56d4e62305afe0eb3a2ecfbd5b1c931f6db65c868991a110"
       },
       "versions": {
+        "791dac684ff0dc5b84cc646ec5e0ccaa10542b899113e997c995e13ac4d9509d": {
+          "added": 1798566581000,
+          "file": {
+            "name": "/MiliAmp-1.1.apk",
+            "sha256": "791dac684ff0dc5b84cc646ec5e0ccaa10542b899113e997c995e13ac4d9509d",
+            "size": 112253
+          },
+          "manifest": {
+            "versionName": "1.1",
+            "versionCode": 2,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 34
+            },
+            "signer": {
+              "sha256": [
+                "27fdb18958c6867a56d4e62305afe0eb3a2ecfbd5b1c931f6db65c868991a110"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.SYSTEM_ALERT_WINDOW"
+              },
+              {
+                "name": "android.permission.PACKAGE_USAGE_STATS"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.TURN_SCREEN_ON"
+              }
+            ]
+          }
+        },
         "61bf978868497bd97d68b618ec31ae28823ad771295c2b6888353cd699deaee8": {
           "added": 1798390317000,
           "file": {
