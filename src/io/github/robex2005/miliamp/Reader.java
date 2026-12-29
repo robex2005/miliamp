@@ -9,7 +9,9 @@ import android.os.BatteryManager;
 /** Citeste starea bateriei si corecteaza diferentele dintre producatori. */
 final class Reader {
     static final class Snap {
-        Core.Sample s; boolean plugged, stale; int plug, status, health, cycles; String tech;
+        Core.Sample s; boolean plugged, stale; int plug, status, health, cycles, limit = 100; String tech;
+        /** Oprit la limita stabilita in telefon, sub 100%. */
+        boolean atLimit() { return plugged && limit < 100 && s.level >= limit; }
     }
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("miliamp", 0); }
@@ -26,6 +28,7 @@ final class Reader {
         r.health = i.getIntExtra(BatteryManager.EXTRA_HEALTH, 1);
         r.cycles = i.getIntExtra("android.os.extra.CYCLE_COUNT", -1);
         r.tech = i.getStringExtra(BatteryManager.EXTRA_TECHNOLOGY);
+        r.limit = Core.limit(global(c, "protect_battery"), global(c, "battery_protection_threshold"));
         int scale = Math.max(1, i.getIntExtra(BatteryManager.EXTRA_SCALE, 100));
         int level = i.getIntExtra(BatteryManager.EXTRA_LEVEL, 0) * 100 / scale;
         int mV = i.getIntExtra(BatteryManager.EXTRA_VOLTAGE, 0);
@@ -52,6 +55,17 @@ final class Reader {
         int cc = Core.counterToMah(bm.getLongProperty(BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER));
         r.s = new Core.Sample(System.currentTimeMillis(), level, mA, mV, dC, cc);
         return r;
+    }
+
+    private static int global(Context c, String key) {
+        try { return android.provider.Settings.Global.getInt(c.getContentResolver(), key, -1); }
+        catch (RuntimeException e) { return -1; } // cheie interzisa pe unele versiuni
+    }
+    /** Starea in cuvinte, aceeasi peste tot. */
+    static String state(Snap s, String idle) {
+        if (s.atLimit()) return L.t("Încărcat la limita de ") + s.limit + "%";
+        return s.status == BatteryManager.BATTERY_STATUS_FULL ? L.t("Plină") : !s.plugged ? idle
+                : s.s.mA > 0 ? L.t("Se încarcă") : L.t("Conectat, fără încărcare");
     }
 
     /** Capacitatea din fabrica: valoarea introdusa de utilizator sau cea declarata de producator. */

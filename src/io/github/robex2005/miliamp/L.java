@@ -334,8 +334,13 @@ final class L {
         p("Informația ", "Info ");
         p("Versiune", "Version");
         p("Licență", "License");
-        p("La 100%", "At 100%");
+        p("Când s-a încărcat", "Once charged");
         p("Rămâne", "Stays on");
         p("Dispare", "Disappears");
+        p("Încărcat la limita de ", "Charged to the limit of ");
+        p("oprită", "stopped");
+        p("% la", "% at");
+        p("până la ", "until ");
+        p("% în ", "% in ");
     }
 }

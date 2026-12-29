@@ -240,7 +240,7 @@ public final class MainActivity extends Activity implements BatteryService.Liste
             rates = session == null ? new double[4] : Core.byScreen(db.samples(session.id));
             ratesAt = s.s.t;
         }
-        String st = s.status == BatteryManager.BATTERY_STATUS_FULL ? L.t("Plină") : !s.plugged ? L.t("Pe baterie") : s.s.mA > 0 ? L.t("Se încarcă") : L.t("Conectat, fără încărcare");
+        String st = Reader.state(s, L.t("Pe baterie"));
         sub.setText(session == null ? st : st + (L.en ? " since " :  L.t(" din ")) + (s.s.t - session.start > 20 * 3600000L ? U.date(session.start) : U.time(session.start)) + ", " + Core.dur(s.s.t - session.start));
 
         // capatul riglei: 45 W si 5 A la incarcare, 10 W si 2,5 A pe baterie
@@ -463,7 +463,7 @@ public final class MainActivity extends Activity implements BatteryService.Liste
     private void facts(Reader.Snap s) {
         minMa = Math.min(minMa, s.s.mA); maxMa = Math.max(maxMa, s.s.mA);
         String[] v = {
-            s.status == BatteryManager.BATTERY_STATUS_FULL ? L.t("Plină") : !s.plugged ? L.t("Se descarcă") : s.s.mA > 0 ? L.t("Se încarcă") : L.t("Conectat, fără încărcare"),
+            Reader.state(s, L.t("Se descarcă")),
             Reader.plugName(s.plug), s.s.level + "%", s.s.mA + " mA", minMa + " mA", maxMa + " mA",
             MetricActivity.fmt(s.s.mV / 1000f, 2), Draw.num(s.s.dC / 10f) + " °C", Reader.healthName(s.health),
             s.tech == null ? "—" : s.tech, s.cycles > 0 ? String.valueOf(s.cycles) : L.t("nu sunt raportate")};
@@ -618,7 +618,7 @@ public final class MainActivity extends Activity implements BatteryService.Liste
         LinearLayout c = section(1, L.t("Când apare"));
         choice(c, L.t("La stingerea ecranului"), "aod", L.a(AodActivity.MODES), 0);
         choice(c, L.t("Program"), "aodHours", L.a(AodActivity.HOURS), 0);
-        choice(c, L.t("La 100%"), "aodFull", L.a(AodActivity.AT_FULL), 0);
+        choice(c, L.t("Când s-a încărcat"), "aodFull", L.a(AodActivity.AT_FULL), 0);
         toggle(c, L.t("Deschide imediat la conectare"), "dockAuto");
 
         c = section(2, L.t("Aspect"));

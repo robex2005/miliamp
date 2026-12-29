@@ -187,12 +187,22 @@ public final class Core {
         return full <= 0 || ms < 180000 ? Float.NaN : (float) (mah * 100 / full / (ms / 3600000));
     }
 
+    /** Limita din „Protectia bateriei” Samsung. mode: 1 = maximum, altfel fara limita fixa; pct: -1 = lipseste. */
+    public static int limit(int mode, int pct) {
+        if (mode != 1) return 100;
+        return pct >= 50 && pct < 100 ? pct : 80;
+    }
+    /** Limita probabila cand telefonul nu o spune: 80, 85, 90 sau 95, la cel mult 1% distanta; 0 = niciuna. */
+    public static int step(int level) {
+        for (int k = 80; k <= 95; k += 5) if (Math.abs(level - k) <= 1) return k;
+        return 0;
+    }
     /**
-     * Incarcare incheiata: adevarat de la 100% pana la deconectare. Telefonul mai coboara la 99% si reincarca,
-     * de aceea se reia abia sub 95%.
+     * Incarcare incheiata: adevarat de la limita (100 = fara limita) pana la deconectare. Telefonul mai coboara
+     * putin si reincarca, de aceea se reia abia la peste 5% sub limita.
      */
-    public static boolean charged(boolean was, boolean plugged, int level) {
-        return plugged && (level >= 100 || (was && level >= 95));
+    public static boolean charged(boolean was, boolean plugged, int level, int limit) {
+        return plugged && (level >= limit || (was && level >= limit - 5));
     }
 
     /** Setari sterse la resetarea AOD. "aod" (pornit/oprit) se pastreaza. */

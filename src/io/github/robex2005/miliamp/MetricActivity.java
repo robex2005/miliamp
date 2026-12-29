@@ -114,12 +114,12 @@ public final class MetricActivity extends Activity implements BatteryService.Lis
         } else { big.setText(fmt(value(s.s, k), k)); sub.setText(src); }
     }
 
-    static String etaLabel(Reader.Snap s) { return s.plugged ? L.t("până la 100%") : L.t("la consumul actual"); }
+    static String etaLabel(Reader.Snap s) { return s.plugged ? L.t("până la ") + s.limit + "%" : L.t("la consumul actual"); }
     static String eta(Context c, Reader.Snap s, float lv, int avg, int full) {
         if (!s.plugged) return avg < 0 ? Core.dur(Core.timeTo(lv, 0, avg, full)) : "—";
-        if (s.s.level >= 100) return L.t("Gata");
+        if (s.s.level >= s.limit) return L.t("Gata");
         long sys = Compat.chargeTimeRemaining((BatteryManager) c.getSystemService(BATTERY_SERVICE));
-        return sys > 0 ? Core.dur(sys) : avg > 0 ? Core.dur(Core.timeTo(lv, 100, avg, full)) : "—";
+        return sys > 0 && s.limit == 100 ? Core.dur(sys) : avg > 0 ? Core.dur(Core.timeTo(lv, s.limit, avg, full)) : "—";
     }
 
     private void load() {
@@ -207,7 +207,7 @@ public final class MetricActivity extends Activity implements BatteryService.Lis
     }
     private void etaRow(String name, Reader.Snap s, float lv, int ma) {
         String v = "—";
-        if (s.plugged && ma > 0) v = (lv < 80 ? L.t("80% în ") + Core.dur(Core.timeTo(lv, 80, ma, full)) + "\n" : "") + L.t("100% în ") + Core.dur(Core.timeTo(lv, 100, ma, full));
+        if (s.plugged && ma > 0) v = (lv < 80 && s.limit > 80 ? L.t("80% în ") + Core.dur(Core.timeTo(lv, 80, ma, full)) + "\n" : "") + (s.s.level >= s.limit ? L.t("Gata") : s.limit + L.t("% în ") + Core.dur(Core.timeTo(lv, s.limit, ma, full)));
         else if (!s.plugged && ma < 0) v = Core.dur(Core.timeTo(lv, 0, ma, full));
         U.kv(stats, name + (ma == 0 ? "" : "\n" + ma + " mA"), v);
     }

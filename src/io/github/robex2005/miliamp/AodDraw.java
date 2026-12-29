@@ -17,7 +17,7 @@ final class AodDraw {
     static final int[] COLORS = {0, 1, 0xFFE9945C, 0xFFE8C15A, 0xFFA9C47F, 0xFF7DBFB2, 0xFF8FB1E3, 0xFFC3A0DC, 0xFFE58FA5, 0xFFE6DED5};
 
     static final class Data {
-        String hh = "", mm = "", date = "", leftShort = ""; int level; float watts, volts, temp; int mA; boolean plugged;
+        String hh = "", mm = "", date = "", leftShort = ""; int level; float watts, volts, temp; int mA, limit = 100; boolean plugged;
         float[] wave = new float[0]; String hint;
         int style, clock, main, color; float glow = 1, dim = 1; // setari
         int[] info = {3, 4, 5}; boolean names = true, showDate = true; int cc; String at = "", ses = ""; // cele trei locuri de sub desen
@@ -122,17 +122,17 @@ final class AodDraw {
             fit(c, p, value(a, k[i]), x, y, 18 * u, a.white, st - 12 * u);
             if (a.names) fit(c, p, name(a, k[i]), x, y + 18 * u, 12.5f * u, a.soft, st - 8 * u);
         }
-        String state = done(a) ? L.t("Încărcat complet") : !a.plugged ? L.t("Pe baterie") : a.mA > 0 ? L.t("Se încarcă") : L.t("Conectat, fără încărcare");
+        String state = done(a) ? a.limit < 100 ? L.t("Încărcat la limita de ") + a.limit + "%" : L.t("Încărcat complet") : !a.plugged ? L.t("Pe baterie") : a.mA > 0 ? L.t("Se încarcă") : L.t("Conectat, fără încărcare");
         fit(c, p, only || done(a) ? state : state + "  ·  " + (a.main == 1 ? Draw.num(a.watts) + " W" : a.mA + " mA"), tx, y + 62 * u, 15 * u, a.col, 320 * u);
     }
 
     /** Informatia aflata deja pe randul principal. */
     static int shown(int main) { return main == 1 ? 1 : main == 0 ? 2 : -1; }
 
-    private static boolean done(Data a) { return a.plugged && a.level >= 100; }
+    private static boolean done(Data a) { return a.plugged && a.level >= a.limit; }
     private static String name(Data a, int k) {
         if (k == 5 && done(a)) return L.t("Încărcare");
-        return L.t(k == 6 ? a.plugged ? L.t("Plin la") : L.t("Gol la") : k == 7 ? L.t("În sesiune") : k == 8 ? L.t("În baterie") : INFO[k]);
+        return L.t(k == 6 ? a.plugged ? a.limit < 100 ? a.limit + L.t("% la") : L.t("Plin la") : L.t("Gol la") : k == 7 ? L.t("În sesiune") : k == 8 ? L.t("În baterie") : INFO[k]);
     }
     private static String value(Data a, int k) {
         switch (k) {
@@ -140,7 +140,7 @@ final class AodDraw {
             case 2: return Draw.num(a.watts) + " W";
             case 3: return Draw.num(a.volts) + " V";
             case 4: return Draw.num(a.temp) + " °C";
-            case 5: return done(a) ? L.t("completă") : dash(a.leftShort);
+            case 5: return done(a) ? a.limit < 100 ? L.t("oprită") : L.t("completă") : dash(a.leftShort);
             case 6: return dash(a.at);
             case 7: return dash(a.ses);
             default: return a.cc > 0 ? a.cc + " mAh" : "—";

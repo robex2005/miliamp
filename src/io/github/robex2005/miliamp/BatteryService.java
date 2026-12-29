@@ -31,8 +31,11 @@ public final class BatteryService extends Service {
     /** Ultimele 5 minute, pentru graficul live. */
     static final ArrayDeque<Core.Sample> live = new ArrayDeque<Core.Sample>();
     static Reader.Snap last;
-    /** Incarcat complet de la ultima conectare. */
+    /** Incarcat (complet sau pana la limita) de la ultima conectare. */
     static boolean charged;
+    /** Limita dedusa din comportament, cand telefonul nu o spune: de cand sta pe loc si la cat. */
+    private long holdFrom;
+    private int holdAt, held;
     static Listener listener;
     static BatteryService running;
 
@@ -213,8 +216,9 @@ public final class BatteryService extends Service {
         Reader.Snap s = Reader.read(this);
         if (s == null) return;
         boolean flip = last != null && last.plugged != s.plugged;
+        hold(s);
         last = s;
-        charged = Core.charged(charged, s.plugged, s.s.level);
+        charged = Core.charged(charged, s.plugged, s.s.level, s.limit);
         if (flip) live.clear();
         if (!s.stale) live.addLast(s.s);
         while (!live.isEmpty() && live.getFirst().t < s.s.t - 300000) live.removeFirst();
@@ -230,6 +234,15 @@ public final class BatteryService extends Service {
         if (AodActivity.current != null) AodActivity.current.onSnap(s);
         if (bubble != null) bubble.setText(Draw.num(s.s.watts()) + " W\n" + s.s.mA + " mA · " + Draw.num(s.s.dC / 10f) + "°");
         if (listener != null) listener.onSnap(s);
+    }
+
+    /** Conectat, sanatos, la 80/85/90/95% si aproape fara curent timp de 5 minute: telefonul a oprit incarcarea. */
+    private void hold(Reader.Snap s) {
+        int k = Core.step(s.s.level);
+        if (!s.plugged || s.limit < 100 || s.s.level > held + 1) held = 0;
+        if (!s.plugged || s.limit < 100 || k == 0 || k != holdAt || s.health != 2 || Math.abs(s.s.mA) > 100) { holdFrom = s.s.t; holdAt = k; }
+        else if (s.s.t - holdFrom >= 300000) held = Math.min(k, s.s.level);
+        if (held > 0) s.limit = held;
     }
 
     private void record(Reader.Snap s) {
@@ -288,7 +301,7 @@ public final class BatteryService extends Service {
         String t = L.t("MiliAmp pornește…"), m = "";
         if (s != null) {
             t = Draw.num(s.s.watts()) + " W · " + s.s.mA + " mA";
-            m = s.s.level + "% · " + Draw.num(s.s.dC / 10f) + " °C · " + Reader.plugName(s.plug);
+            m = s.s.level + "% · " + Draw.num(s.s.dC / 10f) + " °C · " + (s.atLimit() ? L.t("Încărcat la limita de ") + s.limit + "%" : Reader.plugName(s.plug));
         }
         return Compat.builder(this, id == IDLE ? "idle" : "live").setSmallIcon(R.drawable.ic_stat).setContentTitle(t).setContentText(m)
                 .setOngoing(true).setOnlyAlertOnce(true).setShowWhen(false).setColor(Draw.COPPER)
@@ -305,7 +318,7 @@ public final class BatteryService extends Service {
 
     private void connected() {
         if (!p.getBoolean("dockAuto", false) || !Settings.canDrawOverlays(this)) return;
-        if (p.getInt("aodFull", 0) == 1 && last != null && last.s.level >= 100) return;
+        if (p.getInt("aodFull", 0) == 1 && last != null && last.s.level >= last.limit) return;
         if (AodActivity.current == null) openAod();
     }
 

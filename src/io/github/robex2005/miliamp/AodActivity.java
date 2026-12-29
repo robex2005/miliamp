@@ -34,7 +34,7 @@ public final class AodActivity extends Activity implements SensorEventListener {
     static final String[] HOURS = {"Tot timpul", "22:00 – 07:00", "23:00 – 07:00", "07:00 – 23:00"};
     private static final int[][] SPAN = {{0, 24}, {22, 7}, {23, 7}, {7, 23}};
     private static final int[] LIMIT_MIN = {0, 10, 30, 60};
-    /** Ce face AOD-ul cand bateria ajunge la 100%. */
+    /** Ce face AOD-ul cand bateria ajunge la 100% sau la limita din telefon. */
     static final String[] AT_FULL = {"Rămâne", "Dispare"};
     static final String[] WAITS = {"30 de secunde", "1 minut", "5 minute", "15 minute", "Niciodată"};
     private static final int[] WAIT_SEC = {30, 60, 300, 900, 0};
@@ -62,12 +62,13 @@ public final class AodActivity extends Activity implements SensorEventListener {
     static void fill(Context c, AodDraw.Data data, Reader.Snap s, int full) {
         now(data);
         data.level = s.s.level; data.watts = s.s.watts(); data.mA = s.s.mA;
-        data.volts = s.s.mV / 1000f; data.temp = s.s.dC / 10f; data.plugged = s.plugged;
+        data.volts = s.s.mV / 1000f; data.temp = s.s.dC / 10f; data.plugged = s.plugged; data.limit = s.limit;
         int avg = BatteryService.avgMa();
         long ms = -1;
-        if (s.plugged && s.s.level < 100) {
-            ms = Compat.chargeTimeRemaining((BatteryManager) c.getSystemService(BATTERY_SERVICE));
-            if (ms <= 0 && avg > 0) ms = Core.timeTo(s.s.level, 100, avg, full);
+        if (s.plugged && s.s.level < s.limit) {
+            // estimarea Android nu spune pana la ce nivel, deci cu limita calculam noi
+            if (s.limit == 100) ms = Compat.chargeTimeRemaining((BatteryManager) c.getSystemService(BATTERY_SERVICE));
+            if (ms <= 0 && avg > 0) ms = Core.timeTo(s.s.level, s.limit, avg, full);
         } else if (!s.plugged && avg < 0) ms = Core.timeTo(s.s.level, 0, avg, full);
         data.leftShort = ms <= 0 ? "" : Core.dur(ms);
         data.at = ms <= 0 ? "" : clockAt(ms);
