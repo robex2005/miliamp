@@ -192,12 +192,22 @@ final class AodDraw {
             c.drawPath(q, p);
             p.setStyle(Paint.Style.FILL);
         } else if (a.style == 3) {
-            // 20 de segmente a cate 5%; ultimul se umple partial, de jos in sus
-            float st = (r - l) / 20, z = 9 * u;
-            for (int i = 0; i < 20; i++) {
-                float x = l + st * i + (st - z) / 2, f = Math.max(0, Math.min(1, (a.level - i * 5) / 5f));
-                p.setColor(TRACK); c.drawRoundRect(new RectF(x, top, x + z, bot), 3 * u, 3 * u, p);
-                if (f > 0) { p.setColor(a.bar); c.drawRoundRect(new RectF(x, bot - (bot - top) * f, x + z, bot), 3 * u, 3 * u, p); }
+            // baterie culcata: contur, borna in dreapta, 10 segmente a cate 10%; ultimul se umple partial
+            float body = r - 11 * u, mid = (top + bot) / 2, in = 9 * u, gap = 5 * u;
+            p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(3 * u); p.setColor(a.soft);
+            c.drawRoundRect(new RectF(l + 1.5f * u, top + 1.5f * u, body, bot - 1.5f * u), 17 * u, 17 * u, p);
+            p.setStyle(Paint.Style.FILL);
+            c.drawRoundRect(new RectF(body + 5 * u, mid - 15 * u, r, mid + 15 * u), 3 * u, 3 * u, p);
+            float x0 = l + in, st = (body + 1.5f * u - in - x0 + gap) / 10, z = st - gap;
+            for (int i = 0; i < 10; i++) {
+                float x = x0 + st * i, f = Math.max(0, Math.min(1, (a.level - i * 10) / 10f));
+                RectF q = new RectF(x, top + in, x + z, bot - in);
+                p.setColor(TRACK); c.drawRoundRect(q, 5 * u, 5 * u, p);
+                if (f <= 0) continue;
+                p.setColor(a.bar);
+                c.save(); c.clipRect(x, top, x + z * f, bot);
+                c.drawRoundRect(q, 5 * u, 5 * u, p);
+                c.restore();
             }
         } else {
             // 100 de puncte, unul pentru fiecare procent, pe coloane

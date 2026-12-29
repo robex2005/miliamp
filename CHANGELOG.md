@@ -4,6 +4,7 @@
 
 - Always On Display: choose whether it stays on or disappears once charged, at 100% or at the charge limit set on the phone.
 - The app now recognizes the charge limit and shows when it has been reached.
+- The Segments style now looks like a battery.
 
 ## 1.0 – 27 December 2026
 
@@ -24,6 +25,7 @@ First public release.
 
 - Always On Display: alegi dacă rămâne sau dispare după încărcare, la 100% sau la limita stabilită în telefon.
 - Aplicația recunoaște limita de încărcare și arată când a fost atinsă.
+- Stilul Segmente arată acum ca o baterie.
 
 ## 1.0 – 27 decembrie 2026
 

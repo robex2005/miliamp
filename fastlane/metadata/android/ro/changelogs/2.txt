@@ -1,2 +1,3 @@
 Always On Display: alegi dacă rămâne sau dispare după încărcare, la 100% sau la limita stabilită în telefon.
 Aplicația recunoaște limita de încărcare și arată când a fost atinsă.
+Stilul Segmente arată acum ca o baterie.

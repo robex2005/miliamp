@@ -1,2 +1,3 @@
 Always On Display: choose whether it stays on or disappears once charged, at 100% or at the charge limit set on the phone.
 The app recognizes the charge limit and shows when it has been reached.
+The Segments style now looks like a battery.
