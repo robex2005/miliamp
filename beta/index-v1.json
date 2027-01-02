@@ -2,10 +2,10 @@
  "packages": {
   "io.github.robex2005.miliamp": [
    {
-    "versionCode": 6,
-    "versionName": "beta-1.0.1",
-    "apkName": "MiliAmp-beta-1.0.1.apk",
-    "hash": "6ef7453a110286e8eeff69a54f01b8a7dcb8c9462ccc664d30dc08528919597f",
+    "versionCode": 7,
+    "versionName": "beta-1.1.0",
+    "apkName": "MiliAmp-beta-1.1.0.apk",
+    "hash": "a1081a1af6549fe4dafc74ee7f2508da6f931b01591bf51562e6e51091b0b31b",
     "hashType": "sha256",
     "size": 154041,
     "minSdkVersion": 26
